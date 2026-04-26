@@ -63,7 +63,35 @@ To build a local-first, dynamic Android application using Expo and React Native 
 *   **Background Audio Recording:** OS restrictions might stop the recording if the app is minimized for a long time. *Mitigation:* Configure Expo AV audio sessions appropriately (e.g., `staysActiveInBackground`) and advise users to keep the app in the foreground during critical interviews.
 *   **Database Migrations:** Handling SQLite schema changes in an offline app can be tricky for future updates. *Mitigation:* Implement a robust schema versioning and migration strategy in `lib/db/schema.ts` from day one.
 
-## 7. Backlog
+## 7. Phases
+
+### Phase 1: Project Setup & Core Scaffold
+*   Initialize Expo application with TypeScript and Expo Router.
+*   Set up UI framework, colors, and typography (low-light friendly).
+*   Initialize `expo-sqlite` and define the database schema (`lib/db/schema.ts`).
+*   Create basic navigation structure (Dashboard, Respondents, Templates, Interview).
+
+### Phase 2: Data Management (CRUD)
+*   Implement `QuestionTemplate` CRUD operations and UI builder.
+*   Implement `Respondent` CRUD operations and UI.
+*   Ensure all forms are fully functional and save to the local SQLite database.
+
+### Phase 3: Interview Session & Audio Recording
+*   Build the Dynamic Interview Guide UI (swipe/next/previous navigation).
+*   Integrate `expo-av` for audio recording during the session.
+*   Implement `expo-haptics` for tactile feedback on recording state changes.
+
+### Phase 4: Field Notes & Session Persistence
+*   Add the Field Notes text area to the interview UI.
+*   Implement the logic to persist the `InterviewSession` and `TranscriptDetail` records when an interview completes.
+*   Handle app backgrounding and audio session configuration.
+
+### Phase 5: Export & Polish
+*   Implement `expo-file-system` and `expo-sharing` to export data to CSV/TXT.
+*   Conduct end-to-end testing (QA steps).
+*   Refine UI/UX and handle edge cases (empty states, errors).
+
+## 8. Backlog
 *   Advanced export formats (e.g., direct NVivo or Atlas.ti compatible XML/JSON formats).
 *   Cloud sync capability (optional, manual trigger) to back up data to Google Drive or a custom server when an internet connection is available.
 *   Audio waveform visualization during recording for visual feedback.
